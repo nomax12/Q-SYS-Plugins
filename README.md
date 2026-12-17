@@ -20,7 +20,7 @@ Q-SYS-Plugins/
 
 | Manufacturer | Model | Transport | Path | Notes |
 |---|---|---|---|---|
-| *(plugins added below as they are built)* | | | | |
+| Audio-Technica | ATND1061 | TCP `17300` | [AudioTechnica_ATND1061.qplug](plugins/audio-technica/atnd1061/AudioTechnica_ATND1061.qplug) | Ceiling array mic: mute, presets 1–4, LED/device telemetry |
 
 ## Quick Install (Windows / Q-SYS Designer)
 
