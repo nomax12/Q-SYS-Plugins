@@ -6,7 +6,7 @@ PluginInfo = {
   Version = "1.0.0.0",
   BuildVersion = "1.0.0.0",
   Id = "58f6c2b0-599b-43ec-85cc-432c8b906920",
-  Author = "DWAV / Noah Maxwell",
+  Author = "nomax12",
   Description = "TCP IP Control plugin for Audio-Technica ATND1061 Beamforming Ceiling Array Microphone (mute, presets 1-4, LED/device telemetry)."
 }
 
