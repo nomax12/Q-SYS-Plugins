@@ -2,6 +2,15 @@
 
 Shared library of custom Q-SYS Designer `.qplug` Lua plugins for third-party AV devices, built for clean QRC / MCP integration.
 
+## Part of the Q-SYS agentic suite
+
+| Repo | Role |
+|---|---|
+| [`Q-SYS-MCP`](https://github.com/nomax12/Q-SYS-MCP) | MCP server for Q-SYS Cores; generates and validates the plugins in this repo |
+| [`av-network-mcp`](https://github.com/nomax12/av-network-mcp) | MCP server for the AV network: Dante, AES67/PTP, multicast, switches |
+| [`qsys-support-gateway`](https://github.com/nomax12/qsys-support-gateway) | Multi-tenant gateway for agentic client support from a helpdesk or support portal |
+| **Q-SYS-Plugins** (this repo) | Device plugins, and planned connector plugins for the gateway |
+
 ## Repository Structure
 
 ```text
@@ -42,3 +51,13 @@ and click **File → Save to Core & Run**.
 2. Place `<Manufacturer>_<Model>.qplug` and a short `README.md` documenting default port, protocol, required device-side settings, and exposed controls.
 3. Validate with `qsys_validate_qplug` (via `Q-SYS-MCP`) before committing.
 4. Add a row to the **Plugin Catalog** table above.
+
+## Planned: support gateway connector plugin
+
+For sites with no on-site host, a plugin on the Core itself could open an **outbound** WebSocket to [`qsys-support-gateway`](https://github.com/nomax12/qsys-support-gateway), so the client opens no inbound ports. It would:
+
+- read and write only the components the site's gateway allowlist names (each needs **Script Access** `External` or `All`);
+- hold a per-site secret that is rotated on a schedule, and reconnect with backoff;
+- report the previous value of every write so the gateway can audit and reverse it.
+
+Whether this plugin or Q-SYS-MCP's on-site edge mode (its ROADMAP 5.16) comes first is decided in the gateway's edge-link record (its ROADMAP G0.6, `docs/adr/0001-edge-link.md`). It would live under `plugins/connectors/qsys-support-gateway/`.
