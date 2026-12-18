@@ -56,8 +56,8 @@ and click **File → Save to Core & Run**.
 
 For sites with no on-site host, a plugin on the Core itself could open an **outbound** WebSocket to [`qsys-support-gateway`](https://github.com/nomax12/qsys-support-gateway), so the client opens no inbound ports. It would:
 
-- read and write only the components the site's gateway allowlist names (each needs **Script Access** `External` or `All`);
+- read and write only the components the site's gateway allowlist names (each needs **Script Access** `Script` or `All`; `External` is for QRC only and blocks Lua access through `Component.New()`);
 - hold a per-site secret that is rotated on a schedule, and reconnect with backoff;
 - report the previous value of every write so the gateway can audit and reverse it.
 
-Whether this plugin or Q-SYS-MCP's on-site edge mode (its ROADMAP 5.16) comes first is decided in the gateway's edge-link record (its ROADMAP G0.6, `docs/adr/0001-edge-link.md`). It would live under `plugins/connectors/qsys-support-gateway/`.
+Whether this plugin or Q-SYS-MCP's on-site edge mode (its ROADMAP 5.16) comes first is decided in the gateway's edge-link record (its ROADMAP G0.6, `docs/adr/0001-edge-link.md`). It would live under `plugins/connectors/qsys-support-gateway/`. The proposed decision makes an on-site box the primary option and this plugin a fallback; see [`docs/adr/0001-edge-link.md`](https://github.com/nomax12/qsys-support-gateway/blob/main/docs/adr/0001-edge-link.md) in the gateway repo.
