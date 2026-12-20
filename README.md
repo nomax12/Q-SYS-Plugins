@@ -2,14 +2,16 @@
 
 Shared library of custom Q-SYS Designer `.qplug` Lua plugins for third-party AV devices, built for clean QRC / MCP integration.
 
-## Part of the Q-SYS agentic suite
+## Q-SYS agentic suite
 
-| Repo | Role |
+Four repos that together give AI agents the tools to build, manage and support a Q-SYS environment. They share the GitHub topic [`qsys-agentic-suite`](https://github.com/topics/qsys-agentic-suite).
+
+| Repo | What it does |
 |---|---|
-| [`Q-SYS-MCP`](https://github.com/nomax12/Q-SYS-MCP) | MCP server for Q-SYS Cores; generates and validates the plugins in this repo |
-| [`av-network-mcp`](https://github.com/nomax12/av-network-mcp) | MCP server for the AV network: Dante, AES67/PTP, multicast, switches |
-| [`qsys-support-gateway`](https://github.com/nomax12/qsys-support-gateway) | Multi-tenant gateway for agentic client support from a helpdesk or support portal |
-| **Q-SYS-Plugins** (this repo) | Device plugins, and planned connector plugins for the gateway |
+| [`Q-SYS-MCP`](https://github.com/nomax12/Q-SYS-MCP) | MCP server for Q-SYS Cores: monitoring, diagnosis, safe remediation with rollback, and `.qplug` plugin authoring |
+| [`av-network-mcp`](https://github.com/nomax12/av-network-mcp) | MCP server for the AV network: Dante, AES67/PTP, multicast/IGMP and NETGEAR AV switches |
+| [`qsys-support-gateway`](https://github.com/nomax12/qsys-support-gateway) | Multi-tenant gateway for agentic helpdesk support (Freshservice first): sign-in, tenant mapping, permission tiers, approvals and audit |
+| [`Q-SYS-Plugins`](https://github.com/nomax12/Q-SYS-Plugins) | Q-SYS Designer `.qplug` plugins for third-party devices, and the planned gateway connector plugin |
 
 ## Repository Structure
 
@@ -61,3 +63,7 @@ For sites with no on-site host, a plugin on the Core itself could open an **outb
 - report the previous value of every write so the gateway can audit and reverse it.
 
 Whether this plugin or Q-SYS-MCP's on-site edge mode (its ROADMAP 5.16) comes first is decided in the gateway's edge-link record (its ROADMAP G0.6, `docs/adr/0001-edge-link.md`). It would live under `plugins/connectors/qsys-support-gateway/`. The proposed decision makes an on-site box the primary option and this plugin a fallback; see [`docs/adr/0001-edge-link.md`](https://github.com/nomax12/qsys-support-gateway/blob/main/docs/adr/0001-edge-link.md) in the gateway repo.
+
+## License
+
+[MIT](./LICENSE) © 2026 Noah Maxwell
